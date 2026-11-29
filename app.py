@@ -184,15 +184,17 @@ st.divider()
 # -------------------------------------------------------------
 sample_dir = Path(__file__).resolve().parent / "sample_data"
 sample_video_file = sample_dir / "sample_video.mp4"
-sample_slides_file = sample_dir / "sample_slides.pdf"
-sample_notes_file = sample_dir / "sample_notes.png"
+sample_slides_file = sample_dir / "sample_ppt.pdf"
+sample_notes_dir = sample_dir / "notes"
+sample_notes_files = sorted(sample_notes_dir.glob("*.jpg")) if sample_notes_dir.is_dir() else []
 has_sample_files = sample_video_file.is_file() and sample_slides_file.is_file()
 
 col_up_head, col_up_demo = st.columns([3.5, 1.2])
 with col_up_head:
     st.markdown("### Upload Lecture Materials")
     if st.session_state["use_sample_data"]:
-        st.caption("Sample lecture files preloaded (`sample_video.mp4`, `sample_slides.pdf`, `sample_notes.png`).")
+        _notes_names = ", ".join(f"`{f.name}`" for f in sample_notes_files) if sample_notes_files else "none"
+        st.caption(f"Sample lecture files preloaded (`sample_video.mp4`, `sample_ppt.pdf`, notes: {_notes_names}).")
     else:
         st.caption("Drop your lecture recording, slide deck PDF, and handwritten notes below.")
 
@@ -250,7 +252,7 @@ with col2:
     if uploaded_slides:
         st.caption(f"Ready: `{uploaded_slides.name}` ({round(uploaded_slides.size / 1024, 1)} KB)")
     elif st.session_state["use_sample_data"]:
-        st.caption("Demo: `sample_slides.pdf` loaded")
+        st.caption("Demo: `sample_ppt.pdf` loaded")
 
 with col3:
     st.markdown(
@@ -272,7 +274,8 @@ with col3:
     if uploaded_notes:
         st.caption(f"Ready: {len(uploaded_notes)} note page(s) uploaded")
     elif st.session_state["use_sample_data"]:
-        st.caption("Demo: `sample_notes.png` loaded")
+        _n_count = len(sample_notes_files)
+        st.caption(f"Demo: {_n_count} note page(s) loaded from `notes/`")
 
 st.markdown("<div style='height: 14px;'></div>", unsafe_allow_html=True)
 
@@ -315,7 +318,7 @@ if start_processing:
     if st.session_state["use_sample_data"] and (uploaded_video is None or uploaded_slides is None):
         vid_path = sample_video_file
         pdf_path = sample_slides_file
-        notes_file_paths = [str(sample_notes_file)] if sample_notes_file.is_file() else []
+        notes_file_paths = [str(p) for p in sample_notes_files]
     else:
         vid_path = temp_dir / uploaded_video.name
         with open(vid_path, "wb") as f:
