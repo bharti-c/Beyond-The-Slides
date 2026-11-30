@@ -1,3 +1,6 @@
+# **Live Demo:**
+[Click here to view the deployed app](https://beyond-the-slides-p39wdcemdamgwqq8yh2vfg.streamlit.app/)
+
 # Beyond the slides
 > **Multimodal AI Agent for University Students**: Aligns lecture video, presentation slides, and handwritten notes onto one master timeline, identifies what the professor said that is **NOT** on the slides (verbal gaps), and produces an interactive mind map, a dual-host podcast recap, and citation-verified quiz questions linked to exact video timestamps.
 
